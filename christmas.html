@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Merry Christmas Faiza ❤️</title>
+<style>
+body{
+margin:0;
+font-family:'Comic Sans MS',cursive;
+background:linear-gradient(#ff416c,#ff4b2b);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+h1{margin-top:30px;}
+.glow{
+font-size:36px;
+animation:glow 1.5s infinite alternate;
+}
+@keyframes glow{
+from{text-shadow:0 0 10px pink;}
+to{text-shadow:0 0 25px white;}
+}
+
+#name{font-size:42px;color:#ffe;}
+.heart{
+font-size:50px;
+animation:beat 1s infinite;
+}
+@keyframes beat{
+50%{transform:scale(1.3);}
+}
+
+button{
+padding:14px 25px;
+border:none;
+border-radius:25px;
+font-size:18px;
+margin:10px;
+cursor:pointer;
+background:#ff0033;
+color:white;
+}
+
+#santa{
+display:none;
+font-size:30px;
+animation:shake 0.5s infinite;
+}
+@keyframes shake{
+0%{transform:rotate(-5deg);}
+50%{transform:rotate(5deg);}
+}
+
+#final{display:none;font-size:26px;margin-top:30px;}
+
+.snow{
+position:absolute;
+top:-10px;
+color:white;
+font-size:12px;
+animation:fall linear infinite;
+}
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="glow">🎄 Merry Christmas 🎄</h1>
+<div id="name"></div>
+<p>You are my biggest gift 💝</p>
+
+<div class="heart">❤️</div>
+
+<h2>🎮 Tap Love Game</h2>
+<button onclick="score++ ; update()">❤️ TAP ❤️</button>
+<div>Score: <span id="score">0</span></div>
+
+<div id="win"></div>
+
+<button onclick="secret()">🔒 Secret Message</button>
+<div id="secret"></div>
+
+<h3>💭 Do you love me?</h3>
+<button onclick="alert('I knew it 😍')">YES ❤️</button>
+<button onclick="alert('Obviously 😘')">YESSS 😍</button>
+
+<div id="santa">🎅 Ho Ho Ho! Someone loves you a lot! ❤️</div>
+
+<div id="final">
+🌙 This Christmas<br>
+I don’t want gifts…<br>
+I just want <b>YOU</b> 💖<br><br>
+<button onclick="wa()">Send ❤️ on WhatsApp</button>
+</div>
+
+<script>
+// Typing name
+let text="Faiza 💖";
+let i=0;
+setInterval(()=>{
+if(i<text.length){
+document.getElementById("name").innerHTML+=text[i++];
+}},150);
+
+// Game
+let score=0;
+function update(){
+document.getElementById("score").innerText=score;
+if(score==10){
+document.getElementById("win").innerHTML="🎉 You won my heart! 💖";
+document.getElementById("final").style.display="block";
+}
+}
+
+// Secret
+function secret(){
+document.getElementById("secret").innerHTML=
+"I choose you every single day ❤️";
+}
+
+// Santa popup
+setTimeout(()=>{
+document.getElementById("santa").style.display="block";
+},4000);
+
+// WhatsApp
+function wa(){
+window.open("https://wa.me/?text=I%20love%20you%20Rehan%20❤️");
+}
+
+// Snow
+for(let i=0;i<50;i++){
+let s=document.createElement("div");
+s.className="snow";
+s.innerHTML="❄️";
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=3+Math.random()*5+"s";
+document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
